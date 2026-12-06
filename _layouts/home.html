@@ -1,0 +1,23 @@
+---
+layout: default
+---
+
+<div class="feed">
+  {% for post in site.posts %}
+  <article class="digest" id="{{ post.url | slugify }}">
+    <header class="digest-header">
+      <h2 class="digest-title">
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </h2>
+      <p class="digest-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%A, %-d %B %Y" }}</time>
+        <span class="slot slot-{{ post.slot }}">{{ post.slot }}</span>
+        <a class="permalink" href="{{ post.url | relative_url }}" aria-label="Permalink">#</a>
+      </p>
+    </header>
+    <div class="digest-body">
+      {{ post.content }}
+    </div>
+  </article>
+  {% endfor %}
+</div>

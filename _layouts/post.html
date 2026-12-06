@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+<article class="digest digest--single">
+  <header class="digest-header">
+    <h2 class="digest-title">{{ page.title | escape }}</h2>
+    <p class="digest-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%A, %-d %B %Y" }}</time>
+      <span class="slot slot-{{ page.slot }}">{{ page.slot }}</span>
+    </p>
+  </header>
+  <div class="digest-body">
+    {{ page.content }}
+  </div>
+  <p class="back"><a href="{{ '/' | relative_url }}">← All digests</a></p>
+</article>
