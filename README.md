@@ -2,9 +2,9 @@
 
 Daily trending tech in a simple newsletter feed: TUIs, cool CLIs, Rust, Android, AI, local LLMs on Apple Silicon, open source, dev tooling, and browsers.
 
-**Live site:** [https://cesarferreira.github.io/newsletter/](https://cesarferreira.github.io/newsletter/)
+**Live site:** [https://cesarferreira.com/newsletter/](https://cesarferreira.com/newsletter/)
 
-Atom feed: [https://cesarferreira.github.io/newsletter/feed.xml](https://cesarferreira.github.io/newsletter/feed.xml)
+Atom feed: [https://cesarferreira.com/newsletter/feed.xml](https://cesarferreira.com/newsletter/feed.xml)
 
 ## Local preview
 
