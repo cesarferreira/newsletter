@@ -9,9 +9,12 @@ nav: feed
   {% for post in site.posts %}
     {% assign day_key = post.date | date: '%Y-%m-%d' %}
     {% if day_key != prev_day %}
-      <h2 class="day-label" data-day="{{ day_key }}">
-        <time datetime="{{ day_key }}">{{ post.date | date: "%A, %-d %B %Y" }}</time>
-      </h2>
+      <section class="day-group">
+        <h2 class="day-label" data-day="{{ day_key }}">
+          <time datetime="{{ day_key }}">{{ post.date | date: "%A, %-d %B %Y" }}</time>
+        </h2>
+        <div class="day-rule" role="presentation"></div>
+      </section>
       {% assign prev_day = day_key %}
     {% endif %}
     {% include activity-rows.html post=post %}

@@ -12,13 +12,25 @@
 <body>
   <div class="app-shell">
     <div class="app-card">
-      <header class="app-brand">
-        <div class="brand-lockup">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-name">{{ site.title }}</span>
-        </div>
-        <p class="brand-tagline">{{ site.description }}</p>
+      <header class="app-toolbar">
+        <a class="toolbar-brand" href="{{ '/' | relative_url }}">
+          <svg class="app-icon" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="#FFF4E5"/>
+            <path d="M14 6l7 6v9a1 1 0 0 1-1 1h-4v-5h-4v5H8a1 1 0 0 1-1-1V12l7-6z" fill="#FF9F0A"/>
+            <path d="M14 6L7 12v1.2l7-5.6 7 5.6V12l-7-6z" fill="#34C759" opacity="0.85"/>
+          </svg>
+          <span class="toolbar-name">Trending Digest</span>
+        </a>
+        <details class="toolbar-menu">
+          <summary class="toolbar-menu-btn" aria-label="Open menu"><span aria-hidden="true">⋯</span></summary>
+          <div class="toolbar-menu-panel">
+            <p class="toolbar-menu-tagline">{{ site.description }}</p>
+            <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+            <a href="https://x.com/{{ site.author.x }}">X</a>
+          </div>
+        </details>
       </header>
+      <div class="toolbar-rule" aria-hidden="true"></div>
 
       <main class="app-main" id="main">
         {{ content }}
@@ -26,24 +38,19 @@
 
       <nav class="tab-bar" aria-label="Site">
         <a class="tab{% if page.nav == 'feed' %} is-active{% endif %}" href="{{ '/' | relative_url }}">
-          <span class="tab-icon" aria-hidden="true">⌂</span>
+          <svg class="tab-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 12h2.2l1.5-4.2 2.8 8.4 2-5.2H15v-.01h4.1l1.2 3.4 1.4-4.2H22v2h-2.35l-1.8 5.4-2.1-6.2-2 5.2H8.8L6.3 8.4 4.8 12H3v-2z"/></svg>
           <span class="tab-label">Feed</span>
         </a>
         <a class="tab{% if page.nav == 'archive' %} is-active{% endif %}" href="{{ '/archive/' | relative_url }}">
-          <span class="tab-icon" aria-hidden="true">☰</span>
+          <svg class="tab-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3a1 1 0 0 0-1 1v1H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V4a1 1 0 1 0-2 0v1H8V4a1 1 0 0 0-1-1zM5 9v10h14V9H5zm2 2h2v2H7v-2zm4 0h2v2h-2v-2zm4 0h2v2h-2v-2z"/></svg>
           <span class="tab-label">Archive</span>
         </a>
         <a class="tab{% if page.nav == 'rss' %} is-active{% endif %}" href="{{ '/feed.xml' | relative_url }}">
-          <span class="tab-icon" aria-hidden="true">↯</span>
+          <svg class="tab-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM4 17v.5A6.5 6.5 0 0 0 10.5 24h.5a1 1 0 1 0 0-2h-.5a4.5 4.5 0 0 1-4.5-4.5V17a1 1 0 1 0-2 0zM2 11.5A9.5 9.5 0 0 1 11.5 2h.5a1 1 0 1 0 0-2h-.5C6.04 0 1 5.04 1 11.5V12a1 1 0 1 0 2 0v-.5z"/></svg>
           <span class="tab-label">RSS</span>
         </a>
       </nav>
     </div>
   </div>
-  <footer class="page-footer">
-    <a href="https://github.com/{{ site.author.github }}">GitHub</a>
-    <span aria-hidden="true">·</span>
-    <a href="https://x.com/{{ site.author.x }}">X</a>
-  </footer>
 </body>
 </html>
