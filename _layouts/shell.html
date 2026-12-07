@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-GB' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if page.title and page.nav != 'feed' %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  {% seo %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script src="{{ '/assets/js/day-labels.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-card">
+      <header class="app-brand">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">{{ site.title }}</span>
+        </div>
+        <p class="brand-tagline">{{ site.description }}</p>
+      </header>
+
+      <main class="app-main" id="main">
+        {{ content }}
+      </main>
+
+      <nav class="tab-bar" aria-label="Site">
+        <a class="tab{% if page.nav == 'feed' %} is-active{% endif %}" href="{{ '/' | relative_url }}">
+          <span class="tab-icon" aria-hidden="true">⌂</span>
+          <span class="tab-label">Feed</span>
+        </a>
+        <a class="tab{% if page.nav == 'archive' %} is-active{% endif %}" href="{{ '/archive/' | relative_url }}">
+          <span class="tab-icon" aria-hidden="true">☰</span>
+          <span class="tab-label">Archive</span>
+        </a>
+        <a class="tab{% if page.nav == 'rss' %} is-active{% endif %}" href="{{ '/feed.xml' | relative_url }}">
+          <span class="tab-icon" aria-hidden="true">↯</span>
+          <span class="tab-label">RSS</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <footer class="page-footer">
+    <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://x.com/{{ site.author.x }}">X</a>
+  </footer>
+</body>
+</html>

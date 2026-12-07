@@ -1,23 +1,19 @@
 ---
-layout: default
+layout: shell
+nav: feed
 ---
 
-<div class="feed">
+<h1 class="screen-title">Activity</h1>
+<div class="activity-feed">
+  {% assign prev_day = '' %}
   {% for post in site.posts %}
-  <article class="digest" id="{{ post.url | slugify }}">
-    <header class="digest-header">
-      <h2 class="digest-title">
-        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    {% assign day_key = post.date | date: '%Y-%m-%d' %}
+    {% if day_key != prev_day %}
+      <h2 class="day-label" data-day="{{ day_key }}">
+        <time datetime="{{ day_key }}">{{ post.date | date: "%A, %-d %B %Y" }}</time>
       </h2>
-      <p class="digest-meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%A, %-d %B %Y" }}</time>
-        <span class="slot slot-{{ post.slot }}">{{ post.slot }}</span>
-        <a class="permalink" href="{{ post.url | relative_url }}" aria-label="Permalink">#</a>
-      </p>
-    </header>
-    <div class="digest-body">
-      {{ post.content }}
-    </div>
-  </article>
+      {% assign prev_day = day_key %}
+    {% endif %}
+    {% include activity-rows.html post=post %}
   {% endfor %}
 </div>

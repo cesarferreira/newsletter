@@ -1,0 +1,8 @@
+{% comment %}Renders all list items in a post as activity rows. include.post required{% endcomment %}
+{% assign post = include.post %}
+{% assign time_label = post.date | date: "%-I:%M %p" %}
+{% assign time_iso = post.date | date_to_xmlschema %}
+{% assign chunks = post.content | split: '<li>' %}
+{% for chunk in chunks offset:1 %}
+  {% include activity-item.html chunk=chunk time_label=time_label time_iso=time_iso %}
+{% endfor %}

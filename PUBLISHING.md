@@ -58,7 +58,7 @@ Markdown only: intro line, then items as bullets or paragraphs with links. Optio
 
 1. Create the new file under `_posts/` on the **default branch** (`main`).
 2. Commit and push (or let the bot commit).
-3. GitHub Pages rebuilds automatically; the home page lists **all posts in full, newest first**.
+3. GitHub Pages rebuilds automatically; the home page shows **all digest items as activity rows**, grouped by day, newest first.
 
 No custom Actions workflow is required. Do not change `_config.yml` or layouts unless you intend a site-wide update.
 

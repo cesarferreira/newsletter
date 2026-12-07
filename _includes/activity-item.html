@@ -1,0 +1,79 @@
+{% comment %}
+  Parse one <li>… HTML chunk from a digest post into an activity row.
+  Expects: include.chunk, include.time_label, include.time_iso
+{% endcomment %}
+{% assign chunk = include.chunk | strip %}
+{% assign item_title = '' %}
+{% assign item_url = '' %}
+{% assign tail = '' %}
+{% assign desc = '' %}
+{% assign actor = 'Web' %}
+{% unless chunk contains '<a href=' %}
+  {% comment %}skip malformed{% endcomment %}
+{% else %}
+  {% if chunk contains '<strong><a href=' %}
+    {% assign link_bit = chunk | split: '<strong><a href=' | last %}
+  {% else %}
+    {% assign link_bit = chunk | split: '<a href=' | last %}
+  {% endif %}
+  {% assign url_parts = link_bit | split: '"' %}
+  {% if url_parts.size > 1 %}
+    {% assign item_url = url_parts[1] %}
+  {% else %}
+    {% assign url_parts = link_bit | split: "'" %}
+    {% assign item_url = url_parts[1] %}
+  {% endif %}
+  {% assign href_end = item_url | append: '">' %}
+  {% assign title_rest = link_bit | split: href_end | last %}
+  {% assign item_title = title_rest | split: '</a>' | first | strip_html | strip %}
+  {% if chunk contains '</strong>' %}
+    {% assign tail = chunk | split: '</strong>' | last %}
+  {% else %}
+    {% assign tail = title_rest | split: '</a>' | last %}
+  {% endif %}
+  {% assign tail = tail | split: '</p>' | first | split: '</li>' | first | strip %}
+
+  {% assign actor = 'Web' %}
+  {% assign tail_lc = tail | downcase %}
+  {% assign url_lc = item_url | downcase %}
+  {% if tail contains 'HN' or tail_lc contains 'hacker news' %}
+    {% assign actor = 'HN' %}
+  {% elsif tail contains 'Lobsters' %}
+    {% assign actor = 'Lobsters' %}
+  {% elsif url_lc contains 'github.com' %}
+    {% assign actor = 'GitHub' %}
+  {% elsif url_lc contains 'twitter.com' or url_lc contains 'x.com' %}
+    {% assign actor = 'X' %}
+  {% elsif url_lc contains 'news.ycombinator.com' %}
+    {% assign actor = 'HN' %}
+  {% endif %}
+
+  {% assign desc = tail %}
+  {% if tail contains '—' %}
+    {% assign desc = tail | split: '—' | last | strip %}
+  {% elsif tail contains ' - ' %}
+    {% assign desc = tail | split: ' - ' | last | strip %}
+  {% endif %}
+
+  <article class="activity-row">
+    <div class="activity-rail" aria-hidden="true"><span class="activity-dot"></span></div>
+    <div class="activity-body">
+      <div class="activity-line">
+        <time class="activity-time" datetime="{{ include.time_iso }}">{{ include.time_label }}</time>
+        <span class="activity-text">
+          <span class="activity-actor">{{ actor }}</span>
+          <a class="activity-link" href="{{ item_url }}">{{ item_title | escape }}</a>
+        </span>
+      </div>
+      {% if desc != '' and desc != tail %}
+        <p class="activity-desc">{{ desc | strip_html }}</p>
+      {% elsif tail != '' %}
+        {% assign plain_tail = tail | strip_html | strip %}
+        {% assign plain_title_check = item_title | strip %}
+        {% unless plain_tail == plain_title_check %}
+          <p class="activity-desc">{{ plain_tail }}</p>
+        {% endunless %}
+      {% endif %}
+    </div>
+  </article>
+{% endunless %}
