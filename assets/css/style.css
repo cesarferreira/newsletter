@@ -60,7 +60,7 @@ a {
 
 .app-card {
   width: 100%;
-  max-width: min(92vw, 26.5rem);
+  max-width: 100%;
   min-height: min(100dvh - 1rem, 920px);
   background: var(--card);
   border-radius: 1.125rem;
@@ -388,6 +388,14 @@ a {
 
 @media (min-width: 640px) {
   .app-card {
-    max-width: 28rem;
+    max-width: 44rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .app-card {
+    max-width: 52rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
   }
 }
