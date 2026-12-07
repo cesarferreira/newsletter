@@ -9,7 +9,6 @@
 {% assign desc = '' %}
 {% assign actor = 'Web' %}
 {% unless chunk contains '<a href=' %}
-  {% comment %}skip malformed{% endcomment %}
 {% else %}
   {% if chunk contains '<strong><a href=' %}
     {% assign link_bit = chunk | split: '<strong><a href=' | last %}
@@ -26,6 +25,7 @@
   {% assign href_end = item_url | append: '">' %}
   {% assign title_rest = link_bit | split: href_end | last %}
   {% assign item_title = title_rest | split: '</a>' | first | strip_html | strip %}
+  {% assign item_title = item_title | replace: '&lt;', '<' | replace: '&gt;', '>' %}
   {% if chunk contains '</strong>' %}
     {% assign tail = chunk | split: '</strong>' | last %}
   {% else %}
@@ -48,31 +48,24 @@
     {% assign actor = 'HN' %}
   {% endif %}
 
-  {% assign desc = tail %}
+  {% assign desc = '' %}
   {% if tail contains '—' %}
     {% assign desc = tail | split: '—' | last | strip %}
   {% elsif tail contains ' - ' %}
     {% assign desc = tail | split: ' - ' | last | strip %}
   {% endif %}
+  {% assign desc = desc | strip_html | strip %}
 
   <article class="activity-row">
-    <div class="activity-rail" aria-hidden="true"><span class="activity-dot"></span></div>
-    <div class="activity-body">
-      <div class="activity-line">
+    <span class="activity-dot" aria-hidden="true"></span>
+    <div class="activity-block">
+      <p class="activity-line">
         <time class="activity-time" datetime="{{ include.time_iso }}">{{ include.time_label }}</time>
-        <span class="activity-text">
-          <span class="activity-actor">{{ actor }}</span>
-          <a class="activity-link" href="{{ item_url }}">{{ item_title | escape }}</a>
-        </span>
-      </div>
-      {% if desc != '' and desc != tail %}
-        <p class="activity-desc">{{ desc | strip_html }}</p>
-      {% elsif tail != '' %}
-        {% assign plain_tail = tail | strip_html | strip %}
-        {% assign plain_title_check = item_title | strip %}
-        {% unless plain_tail == plain_title_check %}
-          <p class="activity-desc">{{ plain_tail }}</p>
-        {% endunless %}
+        <span class="activity-actor">{{ actor }}</span>
+        <a class="activity-link" href="{{ item_url }}">{{ item_title | escape }}</a>
+      </p>
+      {% if desc != '' %}
+        <p class="activity-desc">{{ desc }}</p>
       {% endif %}
     </div>
   </article>
