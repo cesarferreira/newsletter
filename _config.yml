@@ -39,3 +39,4 @@ exclude:
   - README.md
   - PUBLISHING.md
   - vendor
+  - Gemfile.build
